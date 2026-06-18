@@ -1,0 +1,21 @@
+# Core (see pyproject.toml for full metadata)
+numpy>=1.24
+pandas>=2.0
+pyyaml>=6.0
+yfinance>=0.2.40
+pyportfolioopt>=1.5
+scipy>=1.11
+joblib>=1.3
+python-dotenv>=1.0
+structlog>=24.0
+
+# Dev
+pytest>=7.4
+ruff>=0.4
+
+# Dashboard (optional)
+# streamlit>=1.32
+# plotly>=5.18
+
+# TimesFM: install separately from https://github.com/google-research/timesfm
+# uv pip install -e .[torch,xreg]  (inside timesfm repo)

@@ -1,0 +1,34 @@
+# NSE / India market adapter
+
+market: india
+
+universe:
+  name: nifty50
+  # Yahoo tickers require .NS suffix; populated by scripts or metadata
+  tickers: []  # e.g. RELIANCE.NS, TCS.NS — fill via metadata/nifty50_constituents.json
+  min_avg_volume_inr: 1_000_000
+  max_weight: 0.08
+  top_n_holdings: 15
+
+benchmark:
+  ticker: "^NSEI"
+  name: "Nifty 50"
+
+covariates:
+  global_vix: "^VIX"
+  local_index: "^NSEI"
+  sector_indices: []  # sector basket CSVs under data/raw/india/covariates/
+
+features:
+  use_nifty_relative_strength: true
+  use_high_beta_sector_flag: true
+  sector_mapping_file: "data/raw/india/metadata/sector_mapping.json"
+
+liquidity:
+  min_price_inr: 50
+  min_trading_days_pct: 0.95
+
+portfolio_overrides:
+  max_weight: 0.08
+  turnover_limit: 0.25
+  transaction_cost_bps: 15

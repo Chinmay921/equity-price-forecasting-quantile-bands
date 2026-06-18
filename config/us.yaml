@@ -1,0 +1,39 @@
+# US market adapter
+
+market: us
+
+universe:
+  name: sp100
+  tickers: []  # populated via metadata/sp100_constituents.json
+  min_avg_volume_usd: 5_000_000
+  max_weight: 0.10
+  top_n_holdings: 20
+
+benchmark:
+  ticker: "SPY"
+  alt_index: "^GSPC"
+  name: "S&P 500 / SPY"
+
+covariates:
+  vix: "^VIX"
+  market_index: "^GSPC"
+  sector_etfs:
+    - XLK
+    - XLF
+    - XLE
+    - XLV
+    - XLI
+    - XLY
+    - XLP
+    - XLU
+    - XLRE
+    - XLB
+    - XLC
+
+features:
+  use_sector_etf_momentum: true
+  vix_lag_days: [1, 5, 10]
+
+portfolio_overrides:
+  max_weight: 0.10
+  turnover_limit: 0.35

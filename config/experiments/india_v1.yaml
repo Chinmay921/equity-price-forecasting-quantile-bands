@@ -1,0 +1,11 @@
+# Example experiment pin — merge manually or extend load_config()
+experiment_id: india_v1
+market: india
+universe_subset: 20
+forecast:
+  primary_horizon: 10
+uncertainty:
+  lambda_band: 0.5
+constraints:
+  top_n: 15
+  max_weight: 0.08

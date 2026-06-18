@@ -1,0 +1,27 @@
+# Portfolio construction & uncertainty penalties
+
+optimizer:
+  method: "max_sharpe"  # max_sharpe | min_volatility | efficient_return
+  risk_free_rate: 0.04
+  long_only: true
+
+uncertainty:
+  # Primary v1 mechanism: shrink expected returns by band width
+  penalty_mode: "return_shrinkage"  # return_shrinkage | cov_diagonal_inflation
+  lambda_band: 0.5  # shrinkage strength on (q90 - q10)
+  gamma_band: 1.0   # used if penalty_mode == cov_diagonal_inflation
+
+constraints:
+  max_weight: 0.10
+  min_weight: 0.0
+  top_n: 20
+  turnover_limit: 0.35
+
+selection:
+  rank_by: "adjusted_expected_return"
+  min_forecast_coverage: 0.8
+
+benchmarks:
+  - equal_weight
+  - buy_and_hold_benchmark
+  - momentum_top_n
